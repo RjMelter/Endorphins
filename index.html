@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endorphins & Enkephalins: The Inner Opioids</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,700;1,6..96,300;1,6..96,400&family=Nunito+Sans:ital,wght@0,200;0,300;0,400;1,200;1,300&family=Courier+New&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void:     #fdf8f4;
+    --warm:     #f5ede2;
+    --blush:    #edd5bc;
+    --rose:     #c47a5a;
+    --terra:    #9a4a2a;
+    --deep:     #5a1a0a;
+    --copper:   #b86a3a;
+    --gold:     #c8922a;
+    --amber:    #e8b860;
+    --cream:    #faf2e8;
+    --ink:      #1e100a;
+    --sepia:    #4a2e18;
+    --muted:    #9a7a60;
+    --border:   rgba(154,74,42,0.15);
+    --glow:     rgba(200,146,42,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--deep);
+    overflow: hidden;
+  }
+
+  /* concentric glow rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: expand 8s ease-in-out infinite;
+  }
+
+  .ring:nth-child(1) { width: 200px; height: 200px; border-color: rgba(200,146,42,0.35); animation-delay: 0s; }
+  .ring:nth-child(2) { width: 380px; height: 380px; border-color: rgba(200,146,42,0.2);  animation-delay: 1s; }
+  .ring:nth-child(3) { width: 560px; height: 560px; border-color: rgba(200,146,42,0.12); animation-delay: 2s; }
+  .ring:nth-child(4) { width: 740px; height: 740px; border-color: rgba(200,146,42,0.06); animation-delay: 3s; }
+  .ring:nth-child(5) { width: 920px; height: 920px; border-color: rgba(200,146,42,0.03); animation-delay: 4s; }
+
+  @keyframes expand {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.03); }
+  }
+
+  .hero-core {
+    position: absolute;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.3) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(20px);
+    animation: pulse-core 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-core { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+  .hero-content {
+    z-index: 1;
+    text-align: center;
+    max-width: 780px;
+    padding: 3rem 2rem;
+  }
+
+  .hero-vol {
+    font-family: 'Courier New', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: rgba(200,146,42,0.6);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: floatIn 1s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: floatIn 1s 0.4s forwards;
+  }
+
+  .hero-amp {
+    color: var(--amber);
+    display: block;
+    font-size: 0.55em;
+    font-style: normal;
+    letter-spacing: 0.12em;
+    margin: 0.2rem 0;
+  }
+
+  .hero-formula {
+    font-family: 'Courier New', monospace;
+    font-size: 0.68rem;
+    color: rgba(200,146,42,0.4);
+    letter-spacing: 0.15em;
+    margin: 1.5rem 0 2.5rem;
+    opacity: 0;
+    animation: floatIn 1s 0.65s forwards;
+  }
+
+  .hero-desc {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(250,242,232,0.65);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: floatIn 1s 0.85s forwards;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    opacity: 0;
+    animation: floatIn 1s 1s forwards;
+  }
+
+  .hs-item { text-align: center; }
+
+  .hs-val {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--amber);
+    display: block;
+  }
+
+  .hs-lbl {
+    font-family: 'Courier New', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgba(200,146,42,0.45);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .scroll-cue {
+    margin-top: 3rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(200,146,42,0.4);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: floatIn 1s 1.4s forwards;
+  }
+
+  .scroll-cue::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    margin: 12px auto 0;
+    animation: pulse-line 2.5s ease-in-out infinite;
+  }
+
+  @keyframes floatIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse-line { 0%,100%{opacity:0.2} 50%{opacity:0.8} }
+
+  /* ── SHARED ── */
+  .sec-inner { max-width: 1140px; margin: 0 auto; }
+
+  .eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .sec-title {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    color: var(--deep);
+  }
+
+  /* ── OVERVIEW ── */
+  .overview {
+    background: var(--void);
+    padding: 7rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ov-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5.5rem;
+    align-items: start;
+  }
+
+  .ov-left p {
+    font-size: 1.07rem;
+    line-height: 1.98;
+    color: var(--sepia);
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+  }
+
+  .ov-left p strong { color: var(--terra); font-weight: 400; }
+
+  .peptide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2.5rem;
+  }
+
+  .peptide-table tr { border-bottom: 1px solid var(--border); }
+  .peptide-table tr:last-child { border-bottom: none; }
+
+  .peptide-table td {
+    padding: 0.8rem 1rem;
+    font-size: 0.87rem;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .peptide-table td:first-child {
+    font-family: 'Courier New', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: 36%;
+    background: var(--warm);
+    border-right: 1px solid var(--border);
+  }
+
+  .peptide-table td:last-child { color: var(--sepia); }
+
+  /* opioid family cards */
+  .family-stack { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  .fam-card {
+    background: var(--void);
+    padding: 1.4rem 1.5rem;
+    border-left: 3px solid var(--fc-col, var(--rose));
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .fam-card:hover { background: var(--warm); }
+
+  .fc-id {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fc-col, var(--rose));
+    margin-bottom: 0.25rem;
+  }
+
+  .fam-card strong {
+    display: block;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .fam-card p { font-size: 0.87rem; line-height: 1.68; color: var(--muted); font-weight: 300; }
+
+  /* ── THE FAMILY ── */
+  .family {
+    background: var(--warm);
+    padding: 7rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fam-hd { text-align: center; margin-bottom: 4.5rem; }
+
+  .fam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .peptide-card {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: 2.3rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .peptide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(154,74,42,0.1);
+  }
+
+  .peptide-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--pc-top, var(--rose));
+  }
+
+  .pc-receptor {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--pc-top, var(--rose));
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .peptide-card h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .pc-size {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .peptide-card p { font-size: 0.95rem; line-height: 1.85; color: var(--sepia); font-weight: 300; margin-bottom: 0.8rem; font-style: italic; }
+
+  .peptide-card ul { list-style: none; }
+  .peptide-card ul li {
+    font-size: 0.88rem;
+    color: #5a3820;
+    padding: 0.28rem 0 0.28rem 1rem;
+    position: relative;
+    line-height: 1.5;
+    font-weight: 300;
+    border-bottom: 1px solid rgba(154,74,42,0.08);
+  }
+  .peptide-card ul li:last-child { border-bottom: none; }
+  .peptide-card ul li::before {
+    content: '◆';
+    position: absolute; left: 0;
+    color: var(--pc-top, var(--rose));
+    font-size: 0.4rem;
+    top: 0.52rem;
+  }
+
+  /* ── ROLES ── */
+  .roles {
+    background: var(--void);
+    padding: 7rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roles-hd { text-align: center; margin-bottom: 4.5rem; }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .role-card {
+    background: var(--void);
+    padding: 2.3rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .role-card:hover { background: var(--cream); }
+
+  .rc-n {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: rgba(154,74,42,0.3);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .role-icon { font-size: 1.6rem; margin-bottom: 0.8rem; display: block; }
+
+  .role-card h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--deep);
+    margin-bottom: 0.25rem;
+  }
+
+  .rc-loc {
+    font-family: 'Courier New', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .role-card p { font-size: 0.95rem; line-height: 1.85; color: var(--sepia); font-weight: 300; font-style: italic; margin-bottom: 0.8rem; }
+
+  .role-card ul { list-style: none; }
+  .role-card ul li {
+    font-size: 0.88rem;
+    color: #5a3820;
+    padding: 0.27rem 0 0.27rem 1rem;
+    position: relative;
+    line-height: 1.5;
+    font-weight: 300;
+    border-bottom: 1px solid rgba(154,74,42,0.07);
+  }
+  .role-card ul li:last-child { border-bottom: none; }
+  .role-card ul li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--rose);
+  }
+
+  /* ── SYNTHESIS ── */
+  .synthesis {
+    background: var(--deep);
+    padding: 7rem 2rem;
+    color: var(--cream);
+  }
+
+  .syn-inner { max-width: 880px; margin: 0 auto; }
+
+  .syn-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .syn-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    border-bottom: 1px solid rgba(200,146,42,0.1);
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .syn-row:last-child { border-bottom: none; }
+  .syn-row:hover { background: rgba(200,146,42,0.04); }
+
+  .syn-left {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 0 2rem;
+    border-right: 1px solid rgba(200,146,42,0.12);
+  }
+
+  .syn-orb {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,146,42,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Courier New', monospace;
+    font-size: 0.62rem;
+    color: var(--amber);
+  }
+
+  .syn-row:hover .syn-orb { background: var(--amber); color: var(--deep); border-color: var(--amber); }
+
+  .syn-body { padding: 2rem 0 2rem 2rem; }
+
+  .syn-body h4 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .syn-body p { font-size: 0.96rem; line-height: 1.9; color: rgba(250,242,232,0.62); font-weight: 300; font-style: italic; margin-bottom: 0.35rem; }
+  .syn-body p strong { color: var(--cream); font-style: normal; font-weight: 400; }
+  .mol-note { font-family: 'Courier New', monospace; font-size: 0.62rem; color: rgba(200,146,42,0.38); letter-spacing: 0.1em; }
+
+  /* ── RUNNERS HIGH ── */
+  .runnershigh {
+    background: var(--warm);
+    padding: 7rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .rh-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .rh-left p {
+    font-size: 1.07rem;
+    line-height: 1.98;
+    color: var(--sepia);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.4rem;
+  }
+
+  .rh-left p strong { color: var(--terra); font-style: normal; font-weight: 400; }
+
+  .myth-block {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .myth-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .myth-block h4 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.7rem;
+  }
+
+  .myth-block p {
+    font-size: 0.92rem;
+    line-height: 1.82;
+    color: var(--sepia);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .myth-block p strong { color: var(--terra); font-style: normal; font-weight: 400; }
+
+  /* triggers */
+  .triggers { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  .trigger-row {
+    background: var(--void);
+    padding: 1.2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 1rem;
+    align-items: start;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .trigger-row:hover { background: var(--cream); }
+
+  .tr-icon { font-size: 1.3rem; padding-top: 0.1rem; }
+
+  .trigger-row h5 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 0.98rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .trigger-row p {
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: var(--muted);
+    font-weight: 300;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* ── CLINICAL ── */
+  .clinical {
+    background: var(--void);
+    padding: 7rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .clin-hd { text-align: center; margin-bottom: 4rem; }
+
+  .clin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .clin-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    background: var(--warm);
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .clin-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--cc-bot, var(--rose));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+
+  .clin-card:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .clin-card:hover::after { transform: scaleX(1); }
+
+  .clin-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.55rem;
+    margin-bottom: 0.9rem;
+    display: inline-block;
+    border: 1px solid;
+  }
+
+  .tag-natural  { color: var(--terra);  border-color: rgba(154,74,42,0.35);   background: rgba(154,74,42,0.05); }
+  .tag-deficit  { color: #5a6a2a;       border-color: rgba(90,106,42,0.35);   background: rgba(90,106,42,0.05); }
+  .tag-rx       { color: #2a5a7a;       border-color: rgba(42,90,122,0.35);   background: rgba(42,90,122,0.05); }
+  .tag-crisis   { color: #8a2a2a;       border-color: rgba(138,42,42,0.35);   background: rgba(138,42,42,0.05); }
+  .tag-research { color: var(--gold);   border-color: rgba(200,146,42,0.35);  background: rgba(200,146,42,0.05); }
+
+  .clin-card h4 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 0.7rem;
+  }
+
+  .clin-card p { font-size: 0.92rem; line-height: 1.82; color: var(--sepia); font-weight: 300; font-style: italic; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(200,146,42,0.3);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(154,74,42,0.3);
+  }
+
+  footer span { color: rgba(232,184,96,0.65); }
+
+  @media (max-width: 900px) {
+    .ov-grid, .rh-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .fam-grid, .roles-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .fam-grid, .roles-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="hero-core"></div>
+
+  <div class="hero-content">
+    <p class="hero-vol">Endogenous Opioid Peptides · Vol. VIII</p>
+    <h1 class="hero-title">
+      Endorphins
+      <span class="hero-amp">&amp;</span>
+      Enkephalins
+    </h1>
+    <p class="hero-formula">β-Endorphin: C₁₅₈H₂₅₁N₃₉O₄₆S · Leu-Enkephalin: C₂₇H₃₅N₅O₇</p>
+    <p class="hero-desc">The body's own opioids — peptides that silence pain, produce euphoria, bind the same receptors as morphine, and emerge during exercise, laughter, love, and injury. Nature's oldest analgesic system, running silently beneath every experience of pleasure and suffering.</p>
+    <div class="hero-stats">
+      <div class="hs-item">
+        <span class="hs-val">20+</span>
+        <span class="hs-lbl">Endogenous opioid peptides identified</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-val">3</span>
+        <span class="hs-lbl">Major receptor types (μ, δ, κ)</span>
+      </div>
+      <div class="hs-item">
+        <span class="hs-val">1975</span>
+        <span class="hs-lbl">Year enkephalins first discovered</span>
+      </div>
+    </div>
+    <p class="scroll-cue">Scroll to explore</p>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="sec-inner">
+    <div class="ov-grid">
+      <div class="ov-left">
+        <span class="eyebrow">Overview</span>
+        <h2 class="sec-title">The Brain's Built-in<br>Morphine System</h2>
+        <p>In 1973, researchers discovered that the brain contained specific receptors for opiates — highly specific binding sites clearly designed for endogenous molecules, not for drugs derived from poppies. The question was electric: if morphine receptors exist in the brain, what is the brain's own morphine? Two years later, John Hughes and Hans Kosterlitz isolated the first answer from pig brain tissue: two small peptides they called <strong>enkephalins</strong> — "from the head." The field of endogenous opioids was born.</p>
+        <p>We now know of over 20 endogenous opioid peptides organized into three main families: <strong>endorphins</strong> (from "endogenous morphine"), <strong>enkephalins</strong>, and <strong>dynorphins</strong>. All are derived from larger precursor proteins; all bind opioid receptors; all produce analgesia, euphoria, or stress modulation depending on which receptor subtype they activate and where in the body that receptor sits.</p>
+        <p>Unlike classical neurotransmitters, endogenous opioids are <strong>neuropeptides</strong> — larger, slower-acting molecules that often function as neuromodulators rather than direct synaptic signals. They are released in response to pain, stress, exercise, social bonding, and pleasurable stimuli, acting over longer time scales to shape mood, pain tolerance, and behavioral drives.</p>
+        <p>The opioid receptor system is ancient — present in creatures with nervous systems far simpler than mammals — suggesting that pain modulation and reward signaling have been evolutionarily fundamental from early in animal life. Every opioid drug ever used — from opium to heroin to fentanyl — works by mimicking this endogenous system.</p>
+
+        <table class="peptide-table">
+          <tr><td>Peptide class</td><td>Neuropeptides (endogenous opioids)</td></tr>
+          <tr><td>Main families</td><td>Endorphins · Enkephalins · Dynorphins · Nociceptin/orphanin</td></tr>
+          <tr><td>Precursor proteins</td><td>POMC → β-endorphin · Proenkephalin → enkephalins · Prodynorphin → dynorphins</td></tr>
+          <tr><td>Receptor types</td><td>μ (mu) · δ (delta) · κ (kappa) · NOP/ORL1</td></tr>
+          <tr><td>First discovered</td><td>1975, Hughes & Kosterlitz (enkephalins)</td></tr>
+          <tr><td>Key triggers</td><td>Pain, exercise, laughter, social bonding, music, orgasm</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <span class="eyebrow">Opioid Receptor Families</span>
+        <div class="family-stack">
+          <div class="fam-card" style="--fc-col: var(--rose);">
+            <p class="fc-id">μ (Mu) Receptor · MOR</p>
+            <strong>Analgesia, Euphoria & Addiction</strong>
+            <p>The primary target of β-endorphin and the receptor responsible for morphine's effects. Activation produces powerful analgesia, euphoria, respiratory depression, and reduced GI motility. The μ receptor is the core substrate of opioid addiction — all addictive opioid drugs primarily act here. Located throughout brain, spinal cord, and periphery.</p>
+          </div>
+          <div class="fam-card" style="--fc-col: var(--copper);">
+            <p class="fc-id">δ (Delta) Receptor · DOR</p>
+            <strong>Mood, Analgesia & Social Behavior</strong>
+            <p>Preferentially activated by enkephalins. Modulates mood (antidepressant-like effects), spinal analgesia, and interestingly, social bonding and social reward. Less associated with addiction than μ receptors. δ agonists are explored as antidepressants without abuse potential. Also found in the gut — modulates GI motility.</p>
+          </div>
+          <div class="fam-card" style="--fc-col: var(--gold);">
+            <p class="fc-id">κ (Kappa) Receptor · KOR</p>
+            <strong>Stress, Dysphoria & Hallucination</strong>
+            <p>Primarily activated by dynorphins. Unlike μ and δ activation, κ receptor stimulation produces dysphoria (negative mood), sedation, and at high levels, dissociative hallucinations. Stress increases dynorphin release → κ activation → dysphoric mood state. KOR antagonists are promising antidepressants, particularly for stress-induced depression and PTSD.</p>
+          </div>
+          <div class="fam-card" style="--fc-col: #9a8a60;">
+            <p class="fc-id">NOP / ORL1 Receptor</p>
+            <strong>Pain Modulation & Anxiety</strong>
+            <p>The fourth opioid receptor, activated by nociceptin/orphanin FQ. Paradoxically, it can both enhance and suppress pain depending on location. Modulates anxiety, learning, and drug reward. Nociceptin is sometimes called the "anti-opioid peptide" because it blocks some μ receptor effects — an endogenous opioid brake system.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE OPIOID PEPTIDE FAMILY -->
+<section class="family">
+  <div class="sec-inner">
+    <div class="fam-hd">
+      <span class="eyebrow">The peptide families</span>
+      <h2 class="sec-title">Meet the Inner Opioids</h2>
+    </div>
+    <div class="fam-grid">
+
+      <div class="peptide-card" style="--pc-top: var(--rose);">
+        <span class="pc-receptor">μ receptor preferred · from POMC</span>
+        <h3>β-Endorphin</h3>
+        <span class="pc-size">31 amino acids · most potent endogenous opioid</span>
+        <p>The most powerful endogenous opioid — 18–33 times more potent than morphine molecule for molecule. Released from the pituitary gland and hypothalamus in response to pain and stress, and famously during intense exercise. β-Endorphin is the peptide behind "runner's high," post-exercise euphoria, and the pain relief that allows injured athletes to continue performing.</p>
+        <ul>
+          <li>Derived from POMC (pro-opiomelanocortin) — same precursor as ACTH and MSH</li>
+          <li>Released by pituitary into bloodstream during sustained exercise and stress</li>
+          <li>Also produced locally in brain neurons and immune cells</li>
+          <li>Responsible for post-exercise euphoria and analgesia</li>
+          <li>Mediates the calming after social bonding and skin-to-skin contact</li>
+          <li>Blood levels rise in response to spicy food (capsaicin-induced pain)</li>
+        </ul>
+      </div>
+
+      <div class="peptide-card" style="--pc-top: var(--copper);">
+        <span class="pc-receptor">δ & μ receptors · from Proenkephalin</span>
+        <h3>Enkephalins</h3>
+        <span class="pc-size">5 amino acids · Met-enkephalin & Leu-enkephalin</span>
+        <p>The first endogenous opioids discovered (1975), enkephalins are tiny 5-amino-acid peptides found throughout the brain and spinal cord. They act as local pain modulators — released from interneurons in the dorsal horn to dampen incoming pain signals at the first synapse. They are shorter-lived than β-endorphin, acting fast and locally rather than as circulating hormones.</p>
+        <ul>
+          <li>Two forms: Met-enkephalin (YGGFM) and Leu-enkephalin (YGGFL)</li>
+          <li>Derived from proenkephalin precursor protein</li>
+          <li>Concentrated in spinal cord dorsal horn — gate pain at the first relay</span></li>
+          <li>Also abundant in striatum, amygdala, and gut</li>
+          <li>Rapidly degraded by enkephalinases (peptidases)</li>
+          <li>Racecadotril blocks enkephalin breakdown → GI pain treatment</li>
+        </ul>
+      </div>
+
+      <div class="peptide-card" style="--pc-top: var(--gold);">
+        <span class="pc-receptor">κ receptor preferred · from Prodynorphin</span>
+        <h3>Dynorphins</h3>
+        <span class="pc-size">8–17 amino acids · multiple forms</span>
+        <p>The least euphoric of the opioid peptides — and the one most associated with dark emotional states. Dynorphins activate kappa receptors, producing a dysphoric, aversive experience. They are released in the brain during chronic stress, repeated pain, and social defeat, and are a key driver of the negative emotional states that perpetuate addiction and depression.</p>
+        <ul>
+          <li>Derived from prodynorphin precursor; multiple active forms (Dyn A, Dyn B)</li>
+          <li>κ activation → dysphoria, sedation, and antireward state</li>
+          <li>Stress and pain trigger dynorphin release in nucleus accumbens</li>
+          <li>Chronic stress-induced dynorphin surge underlies anhedonia and depression</li>
+          <li>Salvinorin A (from Salvia divinorum) is a potent κ agonist → intense dissociation</li>
+          <li>KOR antagonists in clinical trials for depression and PTSD</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="roles">
+  <div class="sec-inner">
+    <div class="roles-hd">
+      <span class="eyebrow">Body-wide functions</span>
+      <h2 class="sec-title">Where Endogenous Opioids Work</h2>
+    </div>
+    <div class="roles-grid">
+
+      <div class="role-card">
+        <span class="rc-n">I ——</span>
+        <span class="role-icon">🛡️</span>
+        <h3>Pain Modulation</h3>
+        <span class="rc-loc">Spinal cord dorsal horn, PAG, brain</span>
+        <p>The original function — the reason this system exists. Endogenous opioids modulate pain at multiple levels, from the first spinal synapse to the periaqueductal gray's descending inhibition pathways.</p>
+        <ul>
+          <li>Enkephalins in spinal cord gate pain signals at the dorsal horn</li>
+          <li>PAG β-endorphin activates descending inhibitory pathways to spinal cord</li>
+          <li>Stress-induced analgesia: extreme threat suppresses pain via opioid surge</li>
+          <li>Injured athletes continuing play — acute trauma triggers endorphin flood</li>
+          <li>Placebo analgesia is substantially mediated by endogenous opioids</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <span class="rc-n">II ——</span>
+        <span class="role-icon">😊</span>
+        <h3>Mood & Reward</h3>
+        <span class="rc-loc">Nucleus accumbens, VTA, amygdala</span>
+        <p>The opioid system is a core component of the brain's hedonic system — regulating the felt pleasure (liking) of rewarding experiences. This is distinct from dopamine's wanting/motivation signal.</p>
+        <ul>
+          <li>μ receptor activation in the nucleus accumbens produces euphoria</li>
+          <li>Endorphins mediate the pleasure of food, sex, and social connection</li>
+          <li>Laughter triggers β-endorphin release — a social bonding mechanism</li>
+          <li>Music-induced chills ("frisson") involve opioid reward circuits</li>
+          <li>Naltrexone (opioid blocker) reduces the pleasure of alcohol and food</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <span class="rc-n">III ——</span>
+        <span class="role-icon">🤝</span>
+        <h3>Social Bonding</h3>
+        <span class="rc-loc">Amygdala, anterior cingulate, OFC</span>
+        <p>The opioid system is increasingly recognized as central to social attachment. Physical touch, grooming, and social laughter all trigger endorphin release — producing the warm, connected feeling of social bond.</p>
+        <ul>
+          <li>Skin-to-skin contact releases β-endorphin → calming, bonding effect</li>
+          <li>Social laughter is a powerful endorphin trigger — more than humor alone</li>
+          <li>Opioid blocking (naltrexone) reduces social warmth and connectedness</li>
+          <li>Separation from attachment figures produces opioid withdrawal-like distress</li>
+          <li>Mother-infant bonding critically involves endorphin/μ receptor signaling</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <span class="rc-n">IV ——</span>
+        <span class="role-icon">🏃</span>
+        <h3>Exercise & Stress Response</h3>
+        <span class="rc-loc">Pituitary, hypothalamus, brain</span>
+        <p>Sustained aerobic exercise is one of the most powerful triggers of endorphin release. The well-known "runner's high" — a state of euphoria, reduced anxiety, and analgesia — is partially driven by β-endorphin, though research now implicates endocannabinoids as well.</p>
+        <ul>
+          <li>β-Endorphin rises dramatically after 30+ minutes of sustained aerobic exercise</li>
+          <li>Stress activates the HPA axis, which releases ACTH and β-endorphin together (from POMC)</li>
+          <li>Endorphins suppress pain during acute stress, enabling fight-or-flight</li>
+          <li>Post-exercise mood improvement is partially blocked by naloxone</li>
+          <li>Cold exposure and fasting also trigger opioid peptide release</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <span class="rc-n">V ——</span>
+        <span class="role-icon">🍽️</span>
+        <h3>Appetite & Digestion</h3>
+        <span class="rc-loc">Hypothalamus, gut, spinal cord</span>
+        <p>Opioid receptors are densely expressed in the hypothalamus and gastrointestinal tract, where endogenous opioids regulate appetite — particularly the motivation to eat palatable, high-fat and high-sugar foods.</p>
+        <ul>
+          <li>μ receptor activation in hypothalamus increases appetite for palatable foods</li>
+          <li>Endorphins mediate the pleasure of eating — not just hunger relief</li>
+          <li>Naltrexone reduces binge eating by blocking food-related opioid reward</li>
+          <li>Gut opioid receptors slow intestinal transit — constipating effect</li>
+          <li>Peripheral opioid antagonists (methylnaltrexone) treat opioid-induced constipation</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <span class="rc-n">VI ——</span>
+        <span class="role-icon">🫀</span>
+        <h3>Cardiovascular & Immune</h3>
+        <span class="rc-loc">Heart, blood vessels, immune cells</span>
+        <p>Opioid receptors are expressed on cardiomyocytes, vascular smooth muscle, and immune cells. Endogenous opioids modulate cardiac function, blood pressure, and immune responses — roles that are clinically significant in surgery and inflammatory disease.</p>
+        <ul>
+          <li>Cardiac opioid receptors mediate ischemic preconditioning (protective)</li>
+          <li>β-Endorphin from immune cells acts locally to reduce peripheral pain</li>
+          <li>κ receptor activation produces vasoconstriction and diuresis</li>
+          <li>Endorphins modulate T-cell and natural killer cell activity</li>
+          <li>Opioid withdrawal produces pronounced cardiovascular hyperactivation</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHESIS & PROCESSING -->
+<section class="synthesis">
+  <div class="syn-inner">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <span class="eyebrow" style="color:rgba(200,146,42,0.65)">Biochemistry</span>
+      <h2 class="sec-title" style="color:var(--cream)">How the Body<br>Makes Opioid Peptides</h2>
+    </div>
+    <div class="syn-steps">
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">01</div></div>
+        <div class="syn-body">
+          <h4>Gene Expression & Precursor Proteins</h4>
+          <p>Unlike small-molecule neurotransmitters synthesized from dietary amino acids, opioid peptides are produced through <strong>gene expression and protein processing</strong>. Three main genes encode the precursor proteins: <strong>POMC</strong> (pro-opiomelanocortin, produces β-endorphin), <strong>PENK</strong> (proenkephalin, produces enkephalins), and <strong>PDYN</strong> (prodynorphin, produces dynorphins). Each precursor contains multiple active peptide sequences embedded within a single large protein — one gene, many peptides.</p>
+          <p class="mol-note">POMC gene → β-endorphin · PENK gene → enkephalins · PDYN gene → dynorphins</p>
+        </div>
+      </div>
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">02</div></div>
+        <div class="syn-body">
+          <h4>Ribosomal Synthesis & ER Processing</h4>
+          <p>Precursor proteins are synthesized on ribosomes and enter the secretory pathway — the endoplasmic reticulum and Golgi apparatus — where they undergo initial folding and glycosylation. POMC is a particularly remarkable precursor: depending on which tissue processes it and which enzymes are present, the <strong>same protein</strong> can yield β-endorphin (in the brain), ACTH (in the pituitary), or melanocyte-stimulating hormone (in the skin). Tissue-specific processing determines which peptide is ultimately produced.</p>
+          <p class="mol-note">POMC → brain: β-endorphin · anterior pituitary: ACTH · skin: α-MSH · all from same gene</p>
+        </div>
+      </div>
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">03</div></div>
+        <div class="syn-body">
+          <h4>Cleavage by Prohormone Convertases</h4>
+          <p>Inside secretory vesicles, <strong>prohormone convertases (PC1 and PC2)</strong> cleave precursor proteins at specific recognition sequences, liberating active opioid peptides. PC1 and PC2 have different tissue distributions and cleavage preferences — this is another layer of tissue-specific control. Carboxypeptidase E then trims the C-terminal ends to produce the final, active peptide sequences. This multi-enzyme processing cascade inside vesicles is distinctive of neuropeptide biology.</p>
+          <p class="mol-note">Precursor → PC1/PC2 cleavage → Carboxypeptidase E trimming → Active peptide</p>
+        </div>
+      </div>
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">04</div></div>
+        <div class="syn-body">
+          <h4>Storage in Dense-Core Vesicles</h4>
+          <p>Opioid peptides are stored in <strong>large dense-core vesicles (LDCVs)</strong> — distinct from the small clear vesicles used by classical neurotransmitters like glutamate or GABA. LDCVs require <strong>stronger, repeated stimulation</strong> to release their contents compared to small vesicles. This means opioid peptide release is preferentially triggered by high-frequency, intense neuronal firing — matching the biology of situations (intense pain, sustained exercise, strong emotion) that warrant endogenous opioid mobilization.</p>
+          <p class="mol-note">Stored in large dense-core vesicles · require high-frequency firing for release</p>
+        </div>
+      </div>
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">05</div></div>
+        <div class="syn-body">
+          <h4>Release & Volume Transmission</h4>
+          <p>Unlike classical neurotransmitters released precisely into the synaptic cleft, opioid peptides often act via <strong>volume transmission</strong> — diffusing over longer distances to reach receptors on many surrounding neurons. This is consistent with their role as modulators of broad circuit states rather than point-to-point signals. β-Endorphin released from the pituitary enters the <strong>bloodstream</strong>, acting as a true circulating hormone on distant opioid receptors throughout the brain and body.</p>
+          <p class="mol-note">Released via volume transmission (brain) or into bloodstream (pituitary β-endorphin)</p>
+        </div>
+      </div>
+
+      <div class="syn-row">
+        <div class="syn-left"><div class="syn-orb">06</div></div>
+        <div class="syn-body">
+          <h4>Degradation by Peptidases</h4>
+          <p>Opioid peptides are degraded by <strong>peptidases</strong> (proteolytic enzymes) rather than reuptake transporters — a fundamental difference from small-molecule neurotransmitters. Key peptidases include neprilysin (neutral endopeptidase) and aminopeptidase N, which break peptide bonds rapidly in the extracellular space. This lack of reuptake means opioid peptide signaling cannot be prolonged by transporter blockers the way dopamine or serotonin signaling can. Enkephalinase inhibitors (like racecadotril) block peptidase degradation to extend enkephalin action — used clinically for GI pain and secretory diarrhea.</p>
+          <p class="mol-note">Degraded by neprilysin + aminopeptidase N (no reuptake) ← blocked by racecadotril</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RUNNER'S HIGH & MYTHS -->
+<section class="runnershigh">
+  <div class="sec-inner">
+    <div class="rh-grid">
+      <div class="rh-left">
+        <span class="eyebrow">The Science of Euphoria</span>
+        <h2 class="sec-title">Runner's High,<br>Laughter, Love<br>— and Dynorphin's<br>Dark Counterpart</h2>
+        <p>The runner's high is real — but more complicated than popular accounts suggest. <strong>β-Endorphin</strong> clearly rises during sustained aerobic exercise, and opioid receptor blockers (naloxone) partially reduce post-exercise euphoria and analgesia. But endorphins are large molecules that do not easily cross the blood-brain barrier on their own. Research in the 2000s and 2010s pointed strongly toward <strong>endocannabinoids</strong> — particularly anandamide — as a co-contributor to the runner's high, as these lipid molecules freely cross the BBB.</p>
+        <p>The most likely picture is a <strong>dual system</strong>: β-endorphin acts locally in brain regions where it is produced by neurons (not from the periphery), while endocannabinoids provide the anxiolytic and euphoric sensations that reach the cortex more directly. Both systems are activated by sustained exercise, and both contribute to the full experience.</p>
+        <p>Meanwhile, <strong>dynorphin</strong> tells the opposite story. Chronic stress, repeated social defeat, and persistent pain all cause sustained dynorphin release into the nucleus accumbens — producing kappa receptor activation, which creates dysphoria, anhedonia, and emotional blunting. This is a genuine neurobiological mechanism of depression and addiction's negative emotional phase — the dark mirror of the endorphin system.</p>
+
+        <div class="myth-block">
+          <span class="myth-label">⟡ Myth vs. Reality</span>
+          <h4>"Endorphins are just the happiness chemical."</h4>
+          <p>The endogenous opioid system is not a simple pleasure machine. <strong>β-Endorphin</strong> produces analgesia and euphoria via μ receptors. <strong>Dynorphin</strong> produces dysphoria and stress responses via κ receptors — and is actively involved in depression. The system governs the full spectrum from transcendent joy to crushing hopelessness, depending on which peptide is released, where, and onto which receptor.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Natural triggers of endorphin release</span>
+        <div class="triggers">
+          <div class="trigger-row">
+            <span class="tr-icon">🏃</span>
+            <div>
+              <h5>Sustained Aerobic Exercise</h5>
+              <p>The strongest and most studied trigger. 30+ minutes of sustained moderate-to-intense cardio reliably raises β-endorphin. Peripheral levels rise 5-fold; brain levels are harder to measure but functional studies confirm central opioid activation.</p>
+            </div>
+          </div>
+          <div class="trigger-row">
+            <span class="tr-icon">😂</span>
+            <div>
+              <h5>Laughter & Social Laughter</h5>
+              <p>Genuine laughter — particularly in social settings — is a significant opioid trigger. Robin Dunbar's research showed that watching comedy with others (not alone) raised pain thresholds in ways consistent with endorphin release, and naloxone blocked the effect.</p>
+            </div>
+          </div>
+          <div class="trigger-row">
+            <span class="tr-icon">🎵</span>
+            <div>
+              <h5>Music & Emotional Chills</h5>
+              <p>Music that produces "chills" or goosebumps activates opioid circuits. Naltrexone reduces the emotional intensity of music listening, suggesting opioid receptors mediate the pleasurable response. Combined with dopamine anticipation signals, this makes music neurobiologically unique.</p>
+            </div>
+          </div>
+          <div class="trigger-row">
+            <span class="tr-icon">🌶️</span>
+            <div>
+              <h5>Spicy Food (Capsaicin)</h5>
+              <p>Capsaicin activates pain receptors (TRPV1), which triggers a compensatory endorphin release. The "burn" of spicy food is followed by a mild opioid-mediated pleasure — explaining why many people enjoy increasingly spicy food as tolerance and the anticipatory opioid response both grow.</p>
+            </div>
+          </div>
+          <div class="trigger-row">
+            <span class="tr-icon">🤗</span>
+            <div>
+              <h5>Physical Touch & Grooming</h5>
+              <p>Skin-to-skin contact, massage, and social grooming are ancient opioid triggers. In primates, grooming is a primary social bonding mechanism — mediated substantially by endorphin release. Human hugs, massage, and physical affection activate the same system, producing calm and connection.</p>
+            </div>
+          </div>
+          <div class="trigger-row">
+            <span class="tr-icon">🌊</span>
+            <div>
+              <h5>Cold Exposure & Fasting</h5>
+              <p>Cold water immersion and prolonged fasting both trigger stress-axis activation and corresponding endorphin release. This partly explains the subjective euphoria reported by practitioners of cold plunging and extended fasting — though the experience also involves norepinephrine and ketone-related effects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICAL -->
+<section class="clinical">
+  <div class="sec-inner">
+    <div class="clin-hd">
+      <span class="eyebrow">Clinical significance</span>
+      <h2 class="sec-title">Conditions & Interventions</h2>
+    </div>
+    <div class="clin-grid">
+
+      <div class="clin-card" style="--cc-bot: var(--rose);">
+        <span class="clin-tag tag-crisis">Crisis</span>
+        <h4>Opioid Addiction & Overdose</h4>
+        <p>Exogenous opioids (heroin, fentanyl, oxycodone) hijack μ receptors with far greater potency and duration than endogenous peptides, producing intense euphoria and, with repeated use, profound downregulation of natural opioid receptor density. Tolerance forces increasing doses just to feel normal. Overdose causes fatal respiratory depression via μ receptors in the brainstem. Naloxone (Narcan) rapidly reverses overdose by competitively blocking μ receptors. Methadone and buprenorphine are longer-acting partial agonists used for maintenance treatment.</p>
+      </div>
+
+      <div class="clin-card" style="--cc-bot: var(--terra);">
+        <span class="clin-tag tag-deficit">Deficit</span>
+        <h4>Chronic Pain & Central Sensitization</h4>
+        <p>Chronic pain conditions — fibromyalgia, chronic low back pain, complex regional pain syndrome — are associated with reduced endogenous opioid tone and downregulated μ receptor expression. The brain's natural analgesic capacity is diminished. PET imaging can directly visualize reduced μ receptor availability in chronic pain patients. This explains why chronic pain is resistant to normal pain management and why opioid medications become rapidly ineffective as receptor downregulation accelerates.</p>
+      </div>
+
+      <div class="clin-card" style="--cc-bot: var(--copper);">
+        <span class="clin-tag tag-deficit">Deficit</span>
+        <h4>Depression & Anhedonia</h4>
+        <p>The dynorphin/kappa opioid system is a central driver of stress-induced depression and anhedonia. Chronic stress releases dynorphin into reward circuits, producing kappa-mediated dysphoria and emotional blunting. KOR antagonists are in clinical trials for treatment-resistant depression and PTSD. Additionally, low μ receptor activity is documented in major depression — buprenorphine (a partial μ agonist) shows antidepressant effects at sub-analgesic doses in treatment-resistant cases.</p>
+      </div>
+
+      <div class="clin-card" style="--cc-bot: var(--gold);">
+        <span class="clin-tag tag-rx">Drug Target</span>
+        <h4>Naltrexone for Alcohol & Food</h4>
+        <p>Naltrexone blocks μ and κ opioid receptors, reducing the reward signal from alcohol, opioids, and palatable food. It is FDA-approved for alcohol use disorder (reducing craving and pleasure from drinking) and opioid use disorder. Low-dose naltrexone (LDN, 1.5–4.5mg) is used off-label for fibromyalgia, Crohn's disease, and MS — likely via immune-modulatory mechanisms distinct from opioid receptor blockade. Naltrexone + bupropion (Contrave) is approved for weight loss.</p>
+      </div>
+
+      <div class="clin-card" style="--cc-bot: var(--rose);">
+        <span class="clin-tag tag-natural">Natural</span>
+        <h4>Exercise as Medicine</h4>
+        <p>The well-documented antidepressant and anxiolytic effects of aerobic exercise are substantially mediated by the endogenous opioid system (alongside endocannabinoids, BDNF, and serotonin). Exercise-induced β-endorphin release is one of the most accessible and side-effect-free ways to activate the opioid reward system. Meta-analyses show exercise is as effective as antidepressants for mild-to-moderate depression — the opioid system is a key mechanism.</p>
+      </div>
+
+      <div class="clin-card" style="--cc-bot: var(--copper);">
+        <span class="clin-tag tag-research">Research</span>
+        <h4>Placebo Effect</h4>
+        <p>The placebo analgesic effect — real, measurable pain reduction from inert treatments — is substantially mediated by endogenous opioids. Naloxone blocks a significant portion of placebo analgesia, proving opioid involvement. Expectation of pain relief triggers actual endorphin release in the PAG and prefrontal cortex. This is not "imagined" pain relief — it is genuine neurochemistry, and understanding it is reshaping clinical trial methodology and pain medicine.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Endorphins & Enkephalins Atlas &nbsp;·&nbsp; <span>Endogenous Opioid Peptides</span> &nbsp;·&nbsp; Educational Reference · Vol. VIII</p>
+  <p style="margin-top:0.5rem;opacity:0.5;">For informational purposes only · Consult a qualified healthcare provider for medical advice</p>
+</footer>
+
+</body>
+</html>
